@@ -28,6 +28,7 @@ export default function Header() {
             <a key={href} href={href} className="text-brand-900/70 hover:text-brand-900">{label}</a>
           ))}
           <a href="#ofertas" className="rounded-full bg-brand-900 px-5 py-2 text-white hover:bg-brand-700">Contribua</a>
+          <a href="/?admin" className="rounded-full border border-brand-900/30 px-5 py-2 hover:border-brand-900">Entrar</a>
         </nav>
         <button
           className="grid h-10 w-10 place-items-center rounded-lg md:hidden"
@@ -44,7 +45,7 @@ export default function Header() {
       </div>
       {open && (
         <nav className="border-t border-brand-900/5 bg-paper px-5 pb-5 md:hidden">
-          {[...links, ['Contribua', '#ofertas']].map(([label, href]) => (
+          {[...links, ['Contribua', '#ofertas'], ['Entrar', '/?admin']].map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="block py-3 font-semibold">{label}</a>
           ))}
         </nav>
