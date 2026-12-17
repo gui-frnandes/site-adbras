@@ -5,6 +5,8 @@ import Field, { input } from './Field'
 import { sections } from './schema'
 
 const btn = 'rounded-full bg-brand-900 px-5 py-2 text-sm font-bold text-white disabled:opacity-50'
+// o Supabase devolve o motivo da falha no endereço
+const authError = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description')
 const Box = ({ children }) => <main className="mx-auto max-w-2xl space-y-4 px-5 py-10">{children}</main>
 
 export default function Admin() {
@@ -26,7 +28,7 @@ export default function Admin() {
 
   if (!supabase) return <Box><p>Falta configurar o Supabase. Veja o arquivo PAINEL.md.</p></Box>
   const login = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/?admin` } })
-  if (user === null) return <Box><h1 className="text-2xl font-extrabold">Painel</h1><button className={btn} onClick={login}>Entrar com Google</button></Box>
+  if (user === null) return <Box><h1 className="text-2xl font-extrabold">Painel</h1><button className={btn} onClick={login}>Entrar com Google</button>{authError && <p role="alert">Não foi possível entrar: {authError}</p>}</Box>
   if (!user || allowed === undefined) return <Box><p>Carregando…</p></Box>
   const logout = <button className="underline" onClick={() => supabase.auth.signOut()}>Sair</button>
   if (!allowed) return <Box><p>{user.email} não tem acesso ao painel.</p>{logout}</Box>
