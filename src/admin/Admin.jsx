@@ -15,9 +15,11 @@ export default function Admin() {
   const [data, setData] = useState(() => structuredClone(snapshot()))
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const [failure, setFailure] = useState('')
 
   useEffect(() => {
     if (!supabase) return
+    supabase.auth.initialize().then(({ error }) => error && setFailure(error.message))
     const { data: sub } = supabase.auth.onAuthStateChange((_, s) => setUser(s?.user ?? null))
     return () => sub.subscription.unsubscribe()
   }, [])
@@ -28,7 +30,9 @@ export default function Admin() {
 
   if (!supabase) return <Box><p>Falta configurar o Supabase. Veja o arquivo PAINEL.md.</p></Box>
   const login = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/?admin` } })
-  if (user === null) return <Box><h1 className="text-2xl font-extrabold">Painel</h1><button className={btn} onClick={login}>Entrar com Google</button>{authError && <p role="alert">Não foi possível entrar: {authError}</p>}</Box>
+  if (user === null) return <Box><h1 className="text-2xl font-extrabold">Painel</h1><button className={btn} onClick={login}>Entrar com Google</button>{(authError || failure) && (
+    <p role="alert">Não foi possível entrar: {authError || failure} (projeto: {new URL(import.meta.env.VITE_SUPABASE_URL).host})</p>
+  )}</Box>
   if (!user || allowed === undefined) return <Box><p>Carregando…</p></Box>
   const logout = <button className="underline" onClick={() => supabase.auth.signOut()}>Sair</button>
   if (!allowed) return <Box><p>{user.email} não tem acesso ao painel.</p>{logout}</Box>
