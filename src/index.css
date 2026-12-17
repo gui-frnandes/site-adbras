@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script", "Segoe Script", cursive;
+  /* Marrom bem escuro (predominante), branco e laranja */
+  --color-brand-50: #f8f1ea;
+  --color-brand-100: #eadccf;
+  --color-brand-600: #6b3a22;
+  --color-brand-700: #442618;
+  --color-brand-900: #2b1810;
+  --color-accent-400: #ff8a3d;
+  --color-accent-500: #e25a0c;
+  --color-paper: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper font-sans text-brand-900 antialiased; }
+section[id] { scroll-margin-top: 5rem; }
