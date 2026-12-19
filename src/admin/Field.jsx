@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 export const input = 'mt-1 w-full rounded-lg border border-brand-900/20 bg-white px-3 py-2 font-normal'
 const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
 
-export default function Field({ label, type = 'text', value, onChange }) {
+export default function Field({ label, type = 'text', value, onChange, options = [] }) {
   const [status, setStatus] = useState('')
 
   const upload = async (file) => {
@@ -33,6 +33,12 @@ export default function Field({ label, type = 'text', value, onChange }) {
     control = (
       <select className={input} value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))}>
         {days.map((d, i) => <option key={d} value={i}>{d}</option>)}
+      </select>
+    )
+  else if (type === 'cong')
+    control = (
+      <select className={input} value={value || 'Sede'} onChange={(e) => onChange(e.target.value)}>
+        {[...new Set([...options, value || 'Sede'])].map((c) => <option key={c}>{c}</option>)}
       </select>
     )
   else if (type === 'weeks')

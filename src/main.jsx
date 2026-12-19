@@ -10,7 +10,8 @@ import '@fontsource/dancing-script/700.css'
 import './index.css'
 import App from './App.jsx'
 import Admin from './admin/Admin.jsx'
-import { apply } from './data/site'
+import { apply, services, setCultos } from './data/site'
+import { loadWindow } from './lib/schedule'
 import { supabase } from './lib/supabase'
 
 if (supabase) {
@@ -21,6 +22,7 @@ if (supabase) {
     /* sem conexão: usa os dados padrão */
   }
 }
+setCultos(await loadWindow(services))
 const isAdmin = new URLSearchParams(location.search).has('admin')
 
 createRoot(document.getElementById('root')).render(

@@ -69,6 +69,13 @@ export const giving = {
 
 export const gallery = []
 
+// Congregações além da sede (o nome é usado nos cultos).
+export const congregations = [{ name: 'Sede', address: '' }]
+
+// Cultos com data (vêm da tabela cultos).
+export const cultos = []
+export const setCultos = (rows) => cultos.splice(0, Infinity, ...rows)
+
 // Textos de cada seção. No título, *asteriscos* marcam a palavra em letra cursiva.
 export const titles = {
   cultos: { eyebrow: 'Cultos e programação', title: 'Há um lugar para você na nossa *semana*.', subtitle: 'Participe de qualquer um dos nossos encontros. Será um prazer receber você.' },
@@ -82,7 +89,7 @@ export const titles = {
   contato: { eyebrow: 'Contato', title: 'Venha nos *visitar*.', subtitle: '' },
 }
 
-export const snapshot = () => ({ titles, church, giving, services, servicesNote, beliefs, ministries, events, gallery })
+export const snapshot = () => ({ titles, congregations, church, giving, services, servicesNote, beliefs, ministries, events, gallery })
 
 // Substitui os dados padrão pelo que foi salvo no painel.
 export function apply(data) {

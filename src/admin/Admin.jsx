@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import App from '../App'
-import { apply, snapshot } from '../data/site'
+import { apply, setCultos, snapshot } from '../data/site'
+import { loadYear } from '../lib/schedule'
 import { supabase } from '../lib/supabase'
 import { EditContext } from './EditContext'
+import CultosEditor from './CultosEditor'
 import Field, { input } from './Field'
 import { sections } from './schema'
 
@@ -11,7 +13,7 @@ const btn = 'rounded-full bg-brand-900 px-5 py-2 text-sm font-bold text-white di
 const authError = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description')
 const groups = {
   top: ['church'], contato: ['titles', 'church'], mensagens: ['titles', 'church'], oracao: ['titles', 'church'],
-  cultos: ['titles', 'services', 'servicesNote'], sobre: ['titles', 'beliefs'], ministerios: ['titles', 'ministries'],
+  cultos: ['titles', 'congregations', 'services', 'servicesNote'], sobre: ['titles', 'beliefs'], ministerios: ['titles', 'ministries'],
   eventos: ['titles', 'events'], galeria: ['titles', 'gallery'], ofertas: ['titles', 'giving'],
 }
 const Box = ({ children }) => <main className="mx-auto max-w-2xl space-y-4 px-5 py-10">{children}</main>
@@ -22,6 +24,7 @@ export default function Admin() {
   const [data, setData] = useState(() => structuredClone(snapshot()))
   const [msg, setMsg] = useState('')
   const [open, setOpen] = useState(null)
+  const [cult, setCult] = useState({ rows: null, dirty: [], removed: [] })
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState('')
 
@@ -35,6 +38,12 @@ export default function Admin() {
   useEffect(() => {
     if (user) supabase.from('admins').select('email').then(({ data }) => setAllowed(!!data?.length))
   }, [user])
+
+  useEffect(() => {
+    if (open === 'cultos' && allowed && !cult.rows) {
+      loadYear().then((rows) => { setCultos(rows); setCult((c) => ({ ...c, rows })) }).catch(() => setMsg('Não foi possível carregar a programação. A tabela cultos já foi criada no Supabase?'))
+    }
+  }, [open, allowed, cult.rows])
 
   if (!supabase) return <Box><p>Falta configurar o Supabase. Veja o arquivo PAINEL.md.</p></Box>
   const login = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/?admin` } })
@@ -52,13 +61,36 @@ export default function Admin() {
     setMsg('Alterações não salvas')
   }
 
+  const editRows = (op) => {
+    setCult(({ rows, dirty, removed }) => {
+      const d = new Set(dirty)
+      const rm = new Set(removed)
+      let next = rows
+      if (op.add) { next = [...rows, ...op.add]; op.add.forEach((r) => d.add(r.id)) }
+      if (op.patch) { next = rows.map((r) => (r.id === op.patch.id ? { ...r, ...op.patch } : r)); d.add(op.patch.id) }
+      if (op.remove) { next = rows.filter((r) => r.id !== op.remove); d.delete(op.remove); rm.add(op.remove) }
+      setCultos(next) // prévia ao vivo
+      return { rows: next, dirty: [...d], removed: [...rm] }
+    })
+    setMsg('Alterações não salvas')
+  }
+
   const save = async () => {
+    const changed = (cult.rows || []).filter((r) => cult.dirty.includes(r.id))
+    if (changed.some((r) => !r.dia || !r.nome.trim())) return setMsg('Preencha a data e o nome de todos os cultos.')
     setBusy(true)
-    const { error } = await supabase.from('content').upsert({ id: 1, data })
+    let { error } = await supabase.from('content').upsert({ id: 1, data })
+    for (let i = 0; !error && i < changed.length; i += 500) {
+      const part = changed.slice(i, i + 500).map(({ id, dia, hora, nome, congregacao, nota, destaque }) => ({ id, dia, hora: hora || null, nome: nome.trim(), congregacao, nota, destaque }))
+      error = (await supabase.from('cultos').upsert(part)).error
+    }
+    if (!error && cult.removed.length) error = (await supabase.from('cultos').delete().in('id', cult.removed)).error
+    if (!error) setCult((c) => ({ ...c, dirty: [], removed: [] }))
     setBusy(false)
     setMsg(error ? 'Não foi possível salvar. Tente de novo.' : 'Salvo! Já está no site.')
   }
 
+  const congNames = ['Sede', ...data.congregations.map((c) => c.name).filter(Boolean)]
   const shown = sections.filter((x) => (groups[open] || []).includes(x.key))
 
   return (
@@ -69,19 +101,22 @@ export default function Admin() {
           <button className="float-right underline" onClick={() => setOpen(null)}>Fechar</button>
           {shown.map(({ key, title, fields, list }) => (
             <div key={key} className="space-y-3">
+              {key !== 'titles' && key === 'congregations' && (
+                <CultosEditor rows={cult.rows} edit={editRows} services={data.services} congs={congNames} />
+              )}
               <h2 className="text-xl font-extrabold">{title}</h2>
               {!fields && <textarea aria-label={title} className={input} value={data[key]} onChange={(e) => set(key, e.target.value)} />}
               {fields && !list && fields.map(([f, label, type]) => {
                 const t = key === 'titles' // os textos ficam um grupo por seção
                 return (
-                  <Field key={f} label={label} type={type} value={(t ? data.titles[open] : data[key])?.[f]}
+                  <Field key={f} label={label} type={type} options={congNames} value={(t ? data.titles[open] : data[key])?.[f]}
                     onChange={(v) => set(key, (o) => (t ? { ...o, [open]: { ...o[open], [f]: v } } : { ...o, [f]: v }))} />
                 )
               })}
               {list && data[key].map((item, i) => (
                 <fieldset key={item._id ?? i} className="space-y-3 rounded-2xl border border-brand-900/15 bg-brand-50 p-4">
                   {fields.map(([f, label, type]) => (
-                    <Field key={f} label={label} type={type} value={item[f]}
+                    <Field key={f} label={label} type={type} options={congNames} value={item[f]}
                       onChange={(v) => set(key, (l) => l.map((x, j) => (j === i ? { ...x, [f]: v } : x)))} />
                   ))}
                   <button className="text-sm underline" onClick={() => confirm('Excluir este item?') && set(key, (l) => l.filter((_, j) => j !== i))}>Excluir</button>

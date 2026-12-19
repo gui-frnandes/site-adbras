@@ -1,28 +1,12 @@
 import EditButton from '../admin/EditButton'
-import { church, services } from '../data/site'
+import { church, congregations, cultos } from '../data/site'
+import { upcoming, whenOf } from '../lib/schedule'
 import { Button, Mix } from './ui'
 
-function nextService(now = new Date()) {
-  const candidates = []
-  for (let add = 0; add < 8; add++) {
-    const d = new Date(now)
-    d.setDate(now.getDate() + add)
-    for (const s of services.filter((s) => s.day === d.getDay())) {
-      const [h, m] = s.time.split(':').map(Number)
-      const when = new Date(d)
-      when.setHours(h, m, 0, 0)
-      const nthOfMonth = Math.ceil(d.getDate() / 7)
-      if (s.nth && !s.nth.includes(nthOfMonth)) continue
-      if (when > now) candidates.push({ ...s, when })
-    }
-  }
-  return candidates.sort((a, b) => a.when - b.when)[0]
-}
-
 export default function Hero() {
-  const next = nextService()
+  const next = upcoming(cultos)[0]
   const label = next
-    ? `${next.when.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })} às ${next.time.replace(':00', 'h').replace(':', 'h')}`
+    ? `${whenOf(next).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}${next.hora ? ` às ${next.hora.replace(':00', 'h').replace(':', 'h')}` : ''}`
     : ''
   return (
     <section id="top" className="relative overflow-hidden bg-brand-900 text-white">
@@ -54,7 +38,7 @@ export default function Hero() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-brand-100">Próximo culto</p>
-              <p className="font-bold first-letter:uppercase">{next.name} — {label}</p>
+              <p className="font-bold first-letter:uppercase">{next.nome} — {label}{congregations.length > 1 && ` · ${next.congregacao}`}</p>
             </div>
           </div>
         )}
