@@ -1,4 +1,5 @@
 import { events } from '../data/site'
+import { downloadIcs, googleLink } from '../lib/calendar'
 import { Mix, Section } from './ui'
 
 const fmt = (iso) => {
@@ -29,8 +30,12 @@ export default function Events() {
                 <div className="flex-1">
                   <h3 className="text-xl font-extrabold">{e.title}</h3>
                   <p className="mt-1 text-brand-900/70">{e.desc}</p>
+                  <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+                    <a href={googleLink(e)} target="_blank" rel="noreferrer" className="underline">＋ Google Agenda</a>
+                    <button type="button" onClick={() => downloadIcs(e)} className="underline">Apple / Outlook (.ics)</button>
+                  </p>
                 </div>
-                <p className="text-sm font-semibold text-brand-900/60">{e.place}</p>
+                <p className="text-sm font-semibold text-brand-900/60">{e.time && `${e.time.replace(':', 'h')} · `}{e.place}</p>
               </li>
             )
           })}

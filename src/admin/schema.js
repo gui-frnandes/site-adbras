@@ -13,7 +13,7 @@ export const sections = [
     ['highlight', 'Destacar', 'check'] ] },
   { key: 'servicesNote', title: 'Aviso abaixo dos cultos' },
   { key: 'events', title: 'Eventos', list: true, fields: [
-    ['title', 'Título'], ['date', 'Data', 'date'], ['place', 'Local'], ['desc', 'Descrição'], ['image', 'Banner', 'image'] ] },
+    ['title', 'Título'], ['date', 'Data', 'date'], ['time', 'Horário (opcional; sem horário vira evento de dia inteiro)', 'time'], ['place', 'Local'], ['desc', 'Descrição'], ['image', 'Banner', 'image'] ] },
   { key: 'ministries', title: 'Ministérios', list: true, fields: [['name', 'Nome'], ['desc', 'Descrição'], ['image', 'Foto', 'image']] },
   { key: 'beliefs', title: 'Em que cremos', list: true, fields: [['title', 'Título'], ['text', 'Texto']] },
   { key: 'gallery', title: 'Galeria de fotos', list: true, fields: [['image', 'Foto', 'image'], ['caption', 'Legenda']] },
