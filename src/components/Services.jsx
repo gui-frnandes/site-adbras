@@ -31,7 +31,7 @@ export default function Services() {
             const address = congregations.find((c) => c.name === s.congregacao)?.address
             return (
               <article key={s.id ?? s.dia + s.hora + s.nome + s.congregacao}
-                className={`flex flex-col rounded-3xl border p-6 ${s.destaque ? 'border-transparent bg-brand-900 text-white' : 'border-brand-900/10 bg-brand-50'}`}>
+                className={`flex flex-col rounded-3xl border p-6 transition hover:-translate-y-1 hover:shadow-xl ${s.destaque ? 'border-transparent bg-brand-900 text-white' : 'border-brand-900/10 bg-brand-50'}`}>
                 <span className={`self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${s.destaque ? 'bg-accent-400 text-brand-900' : 'bg-brand-900 text-white'}`}>
                   {whenOf(s).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })}
                 </span>

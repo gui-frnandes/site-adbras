@@ -14,9 +14,9 @@ export default function Hero() {
       {church.heroImage && (
         <img src={church.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
       )}
-      <div className="pointer-events-none absolute -right-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-accent-400/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-20 h-[28rem] w-[28rem] rounded-full bg-brand-600/50 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-36">
+      <div className="pointer-events-none absolute float -right-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-accent-400/20 blur-3xl" />
+      <div className="pointer-events-none absolute float-slow -bottom-40 -left-20 h-[28rem] w-[28rem] rounded-full bg-brand-600/50 blur-3xl" />
+      <div className="hero-in relative mx-auto max-w-6xl px-5 py-24 sm:py-36">
         {church.logo ? (
           <img src={church.logo} alt={church.fullName} className="h-28 sm:h-40" />
         ) : (
