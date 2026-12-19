@@ -10,8 +10,9 @@ const btn = 'rounded-full bg-brand-900 px-5 py-2 text-sm font-bold text-white di
 // o Supabase devolve o motivo da falha no endereço
 const authError = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description')
 const groups = {
-  top: ['church'], contato: ['church'], mensagens: ['church'], oracao: ['church'], cultos: ['services', 'servicesNote'],
-  sobre: ['beliefs'], ministerios: ['ministries'], eventos: ['events'], galeria: ['gallery'], ofertas: ['giving'],
+  top: ['church'], contato: ['titles', 'church'], mensagens: ['titles', 'church'], oracao: ['titles', 'church'],
+  cultos: ['titles', 'services', 'servicesNote'], sobre: ['titles', 'beliefs'], ministerios: ['titles', 'ministries'],
+  eventos: ['titles', 'events'], galeria: ['titles', 'gallery'], ofertas: ['titles', 'giving'],
 }
 const Box = ({ children }) => <main className="mx-auto max-w-2xl space-y-4 px-5 py-10">{children}</main>
 
@@ -70,9 +71,13 @@ export default function Admin() {
             <div key={key} className="space-y-3">
               <h2 className="text-xl font-extrabold">{title}</h2>
               {!fields && <textarea aria-label={title} className={input} value={data[key]} onChange={(e) => set(key, e.target.value)} />}
-              {fields && !list && fields.map(([f, label, type]) => (
-                <Field key={f} label={label} type={type} value={data[key][f]} onChange={(v) => set(key, (o) => ({ ...o, [f]: v }))} />
-              ))}
+              {fields && !list && fields.map(([f, label, type]) => {
+                const t = key === 'titles' // os textos ficam um grupo por seção
+                return (
+                  <Field key={f} label={label} type={type} value={(t ? data.titles[open] : data[key])?.[f]}
+                    onChange={(v) => set(key, (o) => (t ? { ...o, [open]: { ...o[open], [f]: v } } : { ...o, [f]: v }))} />
+                )
+              })}
               {list && data[key].map((item, i) => (
                 <fieldset key={item._id ?? i} className="space-y-3 rounded-2xl border border-brand-900/15 bg-brand-50 p-4">
                   {fields.map(([f, label, type]) => (

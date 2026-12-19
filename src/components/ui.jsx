@@ -1,7 +1,15 @@
 import EditButton from '../admin/EditButton'
+import { titles } from '../data/site'
 
-export function Section({ id, eyebrow, title, subtitle, children, tone = 'light' }) {
+// Texto com *palavra* vira a palavra em letra cursiva.
+const parse = (text) => text.split(/\*(.+?)\*/).map((part, i) => (i % 2 ? <Mix key={i}>{part}</Mix> : part))
+
+export function Section({ id, eyebrow: eyebrowProp, title: titleProp, subtitle: subtitleProp, children, tone = 'light' }) {
   const dark = tone === 'dark'
+  const t = titles[id] || {}
+  const eyebrow = t.eyebrow ?? eyebrowProp
+  const subtitle = t.subtitle ?? subtitleProp
+  const title = t.title ? parse(t.title) : titleProp
   return (
     <section id={id} className={`relative ${dark ? 'bg-brand-900 text-white' : tone === 'white' ? 'bg-brand-50' : ''}`}>
       <EditButton id={id} />

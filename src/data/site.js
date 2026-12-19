@@ -69,7 +69,20 @@ export const giving = {
 
 export const gallery = []
 
-export const snapshot = () => ({ church, giving, services, servicesNote, beliefs, ministries, events, gallery })
+// Textos de cada seção. No título, *asteriscos* marcam a palavra em letra cursiva.
+export const titles = {
+  cultos: { eyebrow: 'Cultos e programação', title: 'Há um lugar para você na nossa *semana*.', subtitle: 'Participe de qualquer um dos nossos encontros. Será um prazer receber você.' },
+  sobre: { eyebrow: 'Sobre nós', title: 'Em que *cremos*', subtitle: `A ${church.fullName} é uma comunidade cristã, comprometida com a Palavra de Deus e com o cuidado das pessoas.` },
+  ministerios: { eyebrow: 'Ministérios', title: 'Cresça e sirva em *comunidade*.', subtitle: 'Cada fase da vida tem um espaço para aprender, servir e criar amizades verdadeiras.' },
+  eventos: { eyebrow: 'Agenda', title: 'Próximos *eventos*', subtitle: '' },
+  mensagens: { eyebrow: 'Mensagens', title: 'Assista aos nossos *cultos*.', subtitle: 'Acompanhe ao vivo ou veja as pregações mais recentes no nosso canal.' },
+  galeria: { eyebrow: 'Galeria', title: 'Nossos *momentos*', subtitle: '' },
+  ofertas: { eyebrow: 'Dízimos e ofertas', title: 'Generosidade que *transforma* vidas.', subtitle: '“Cada um dê conforme determinou em seu coração, não com pesar ou por obrigação, pois Deus ama quem dá com alegria.” — 2 Coríntios 9:7' },
+  oracao: { eyebrow: 'Pedido de oração', title: 'Podemos *orar* por você?', subtitle: 'Conte o que está no seu coração. Sua mensagem será enviada por WhatsApp à nossa equipe de oração.' },
+  contato: { eyebrow: 'Contato', title: 'Venha nos *visitar*.', subtitle: '' },
+}
+
+export const snapshot = () => ({ titles, church, giving, services, servicesNote, beliefs, ministries, events, gallery })
 
 // Substitui os dados padrão pelo que foi salvo no painel.
 export function apply(data) {

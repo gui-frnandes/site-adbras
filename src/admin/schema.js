@@ -1,5 +1,7 @@
 // [campo, rótulo, tipo]
 export const sections = [
+  { key: 'titles', title: 'Textos da seção', fields: [
+    ['eyebrow', 'Etiqueta acima do título'], ['title', 'Título (use *asteriscos* na palavra em letra cursiva)'], ['subtitle', 'Subtítulo (vazio = sem subtítulo)'] ] },
   { key: 'church', title: 'Igreja e contato', fields: [
     ['heroTitle', 'Título grande do topo'], ['heroHighlight', 'Título grande, parte laranja'],
     ['tagline', 'Frase abaixo do título'], ['name', 'Nome curto'], ['fullName', 'Nome completo'],
