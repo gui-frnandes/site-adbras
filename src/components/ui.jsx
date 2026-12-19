@@ -1,7 +1,10 @@
+import EditButton from '../admin/EditButton'
+
 export function Section({ id, eyebrow, title, subtitle, children, tone = 'light' }) {
   const dark = tone === 'dark'
   return (
-    <section id={id} className={dark ? 'bg-brand-900 text-white' : tone === 'white' ? 'bg-brand-50' : ''}>
+    <section id={id} className={`relative ${dark ? 'bg-brand-900 text-white' : tone === 'white' ? 'bg-brand-50' : ''}`}>
+      <EditButton id={id} />
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
         <div className="max-w-2xl">
           {eyebrow && (

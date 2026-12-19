@@ -1,3 +1,4 @@
+import EditButton from '../admin/EditButton'
 import { church, services } from '../data/site'
 import { Button, Mix } from './ui'
 
@@ -25,13 +26,18 @@ export default function Hero() {
     : ''
   return (
     <section id="top" className="relative overflow-hidden bg-brand-900 text-white">
+      <EditButton id="top" />
       {church.heroImage && (
         <img src={church.heroImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
       )}
       <div className="pointer-events-none absolute -right-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-accent-400/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-20 h-[28rem] w-[28rem] rounded-full bg-brand-600/50 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-5 py-24 sm:py-36">
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-accent-400">Rio Claro · SP</p>
+        {church.logo ? (
+          <img src={church.logo} alt={church.fullName} className="h-28 sm:h-40" />
+        ) : (
+          <p className="text-sm font-bold uppercase tracking-[0.25em] text-accent-400">Rio Claro · SP</p>
+        )}
         <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
           Venha como você está. <span className="text-accent-400"><Mix>Encontre esperança.</Mix></span>
         </h1>

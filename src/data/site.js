@@ -1,6 +1,8 @@
 // ===== Edite aqui os dados do site =====
 
 export const church = {
+  logo: '/logo.png', // versão clara, para fundo escuro (topo e rodapé)
+  logoEscura: '', // versão escura, para o menu branco (opcional)
   name: 'AD Brás Rio Claro',
   fullName: 'Assembleia de Deus Brás — Rio Claro',
   tagline: 'Uma igreja de braços abertos para você e sua família.',

@@ -5,7 +5,7 @@ export const sections = [
     ['address', 'Endereço'], ['mapsQuery', 'Endereço usado no mapa'],
     ['whatsapp', 'WhatsApp (só números, com 55 e DDD)'], ['whatsappLabel', 'WhatsApp como aparece'],
     ['instagram', 'Link do Instagram'], ['youtube', 'Link do YouTube'], ['youtubeChannelId', 'ID do canal (começa com UC)'],
-    ['logo', 'Logo', 'image'], ['heroImage', 'Foto do topo', 'image'] ] },
+    ['logo', 'Logo clara (topo e rodapé, fundo escuro)', 'image'], ['logoEscura', 'Logo escura (menu branco, opcional)', 'image'], ['heroImage', 'Foto do topo', 'image'] ] },
   { key: 'services', title: 'Cultos', list: true, fields: [
     ['name', 'Nome'], ['day', 'Dia da semana', 'day'], ['dayName', 'Texto do dia (ex.: 2º sábado do mês)'],
     ['time', 'Horário', 'time'], ['note', 'Descrição'], ['nth', 'Semanas do mês (nenhuma = toda semana)', 'weeks'],

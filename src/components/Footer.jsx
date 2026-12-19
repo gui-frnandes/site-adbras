@@ -5,6 +5,7 @@ export default function Footer() {
     <footer className="bg-brand-900 text-brand-100">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
+          {church.logo && <img src={church.logo} alt="" className="mb-3 h-16" />}
           <p className="text-lg font-extrabold text-white">{church.fullName}</p>
           <p className="mt-1 text-sm">{church.address}</p>
         </div>

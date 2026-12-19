@@ -16,8 +16,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-brand-900/5 bg-paper/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#top" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-          {church.logo ? (
-            <img src={church.logo} alt="" className="h-9" />
+          {church.logoEscura ? (
+            <img src={church.logoEscura} alt="" className="h-9" />
           ) : (
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-900 text-sm text-accent-400">AD</span>
           )}
