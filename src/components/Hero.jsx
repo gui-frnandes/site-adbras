@@ -39,7 +39,7 @@ export default function Hero() {
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-accent-400">Rio Claro · SP</p>
         )}
         <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
-          Venha como você está. <span className="text-accent-400"><Mix>Encontre esperança.</Mix></span>
+          {church.heroTitle} <span className="text-accent-400"><Mix>{church.heroHighlight}</Mix></span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-brand-100">{church.tagline}</p>
         <div className="mt-10 flex flex-wrap gap-3">

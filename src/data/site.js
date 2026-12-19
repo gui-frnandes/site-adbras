@@ -5,6 +5,8 @@ export const church = {
   logoEscura: '', // versão escura, para o menu branco (opcional)
   name: 'AD Brás Rio Claro',
   fullName: 'Assembleia de Deus Brás — Rio Claro',
+  heroTitle: 'Venha como você está.',
+  heroHighlight: 'Encontre esperança.',
   tagline: 'Uma igreja de braços abertos para você e sua família.',
   address: 'R. Dezessete, 516-542 — Consolação, Rio Claro — SP, 13503-280',
   mapsQuery: 'R. Dezessete, 516-542, Consolação, Rio Claro - SP, 13503-280',

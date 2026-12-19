@@ -1,7 +1,8 @@
 // [campo, rótulo, tipo]
 export const sections = [
   { key: 'church', title: 'Igreja e contato', fields: [
-    ['name', 'Nome curto'], ['fullName', 'Nome completo'], ['tagline', 'Frase do topo'],
+    ['heroTitle', 'Título grande do topo'], ['heroHighlight', 'Título grande, parte laranja'],
+    ['tagline', 'Frase abaixo do título'], ['name', 'Nome curto'], ['fullName', 'Nome completo'],
     ['address', 'Endereço'], ['mapsQuery', 'Endereço usado no mapa'],
     ['whatsapp', 'WhatsApp (só números, com 55 e DDD)'], ['whatsappLabel', 'WhatsApp como aparece'],
     ['instagram', 'Link do Instagram'], ['youtube', 'Link do YouTube'], ['youtubeChannelId', 'ID do canal (começa com UC)'],
