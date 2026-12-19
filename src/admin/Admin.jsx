@@ -51,7 +51,7 @@ export default function Admin() {
     <p role="alert">Não foi possível entrar: {authError || failure} (projeto: {new URL(import.meta.env.VITE_SUPABASE_URL).host})</p>
   )}</Box>
   if (!user || allowed === undefined) return <Box><p>Carregando…</p></Box>
-  const logout = <button className="underline" onClick={() => supabase.auth.signOut()}>Sair</button>
+  const logout = <button className="underline" onClick={async () => { await supabase.auth.signOut(); location.href = '/' }}>Sair</button>
   if (!allowed) return <Box><p>{user.email} não tem acesso ao painel.</p>{logout}</Box>
 
   const set = (key, value) => {
